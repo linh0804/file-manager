@@ -427,6 +427,31 @@ function file_import($path, $url, $timeout = 0)
     return $ok;
 }
 
+function app_get_update(): array
+{
+    $remote = json_decode((string) @file_get_contents(APP_UPDATE_FILE), true);
+
+    if (
+        !is_string($remote['version'] ?? null)
+        || !is_string($remote['php'] ?? null)
+        || !preg_match('/^[0-9]+\.[0-9]+\.[0-9]+$/D', $remote['version'])
+        || !preg_match('/^[0-9]+\.[0-9]+(?:\.[0-9]+)?$/D', $remote['php'])
+        || !version_compare($remote['version'], APP_VERSION, '>')
+    ) {
+        return [];
+    }
+
+    $local_major = (int) explode('.', APP_VERSION)[0];
+    $remote_major = (int) explode('.', $remote['version'])[0];
+
+    return [
+        'version' => $remote['version'],
+        'php' => $remote['php'],
+        'major' => $remote_major > $local_major,
+        'compatible' => version_compare(PHP_VERSION, $remote['php'], '>='),
+    ];
+}
+
 function app_reinstall(): bool
 {
     $file = create_tmp_file('reinstall');

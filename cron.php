@@ -1,7 +1,5 @@
 <?php
 
-use LinhLung\Json;
-
 define('ACCESS', true);
 define('LOGIN_BYPASS_AUTO_REDIRECT', true);
 
@@ -23,19 +21,13 @@ foreach (glob(__DIR__ . '/tmp_login_*') ?: [] as $f) {
 }
 
 // updater
-$tmp_update_json = __DIR__ . '/tmp_app_update';
-
-if (!file_import($tmp_update_json, REMOTE_VERSION_URL, 15)) {
+if (!file_import(APP_UPDATE_FILE, REMOTE_VERSION_URL, 15)) {
     exit('get version info error');
 }
 
-$remote = Json::decode((string) @file_get_contents($tmp_update_json));
+$update = app_get_update();
 
-if (empty($remote) || empty($remote['version'])) {
-    exit('can not get update info');
-}
-
-if (!version_compare((string) $remote['version'], APP_VERSION, '>')) {
+if (!$update || $update['major'] || !$update['compatible']) {
     exit;
 }
 

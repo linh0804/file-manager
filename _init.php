@@ -40,6 +40,7 @@ define('PAGE_SIZE', 200);
 define('PAGE_NUMBER', 10);
 
 // lay phien ban moi
+define('APP_UPDATE_FILE', __DIR__ . '/tmp_app_update');
 define('REMOTE_VERSION_URL', 'https://static.nightmare.top/app/file-manager-php/release.json');
 define('REMOTE_FILE_URL', 'https://static.nightmare.top/app/file-manager-php/release.zip');
 

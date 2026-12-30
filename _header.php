@@ -90,4 +90,12 @@ if (IS_LOGIN) {
 <?php if (IS_LOGIN) { ?>
     <link rel="stylesheet" type="text/css" href="<?= asset('js/app_header_path_autocomplete.css') ?>" />
     <script src="<?= asset('js/app_header_path_autocomplete.js') ?>" defer></script>
+    <?php $header_update = app_get_update(); ?>
+    <?php if ($header_update && ($header_update['major'] || !$header_update['compatible'])) { ?>
+        <div class="list">
+            <strong>CẬP NHẬT<?= $header_update['major'] ? ' LỚN' : '' ?> PHIÊN BẢN <?= htmlspecialchars($header_update['version']) ?></strong><br>
+            YÊU CẦU PHP <?= htmlspecialchars($header_update['php']) ?><br>
+            PHIÊN BẢN PHP HIỆN TẠI <span style="color: <?= $header_update['compatible'] ? 'green' : 'red' ?>"><?= PHP_VERSION ?></span>
+        </div>
+    <?php } ?>
 <?php } ?>

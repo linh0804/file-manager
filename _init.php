@@ -1,6 +1,6 @@
 <?php
 
-use Nightmare\Json;
+use LinhLung\Json;
 
 defined('ACCESS') or exit;
 

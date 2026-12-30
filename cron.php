@@ -1,6 +1,6 @@
 <?php
 
-use Nightmare\Json;
+use LinhLung\Json;
 
 define('ACCESS', true);
 define('LOGIN_BYPASS_AUTO_REDIRECT', true);

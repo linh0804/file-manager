@@ -1,6 +1,6 @@
 <?php
 
-use Nightmare\Zip;
+use LinhLung\Zip;
 
 define('ACCESS', true);
 require __DIR__ . '/multi.php';

@@ -1,7 +1,5 @@
 <?php
 
-use Nightmare\Http\Response;
-
 define('ACCESS', true);
 require __DIR__ . '/file.php';
 

@@ -67,7 +67,7 @@ require SITE_HEADER;
             Lưu lại
         </button>
 
-        <a href="<?= act_link('file_edit_text', ['path' => $curr_path]) ?>">
+        <a href="<?= act_link('file-edit-text', ['path' => $curr_path]) ?>">
             <button type="button" class="button">[Text]</button>
         </a>
 
@@ -138,7 +138,7 @@ require SITE_HEADER;
             messageElement.style.display = "none";
 
             $.ajax({
-                url: "api_text_save.php",
+                url: "api-text-save.php",
                 method: "post",
                 data: {
                     path: editorPath,
@@ -156,7 +156,7 @@ require SITE_HEADER;
 
         function checkSyntax() {
             $.ajax({
-                url: "api_text_syntax.php",
+                url: "api-text-syntax.php",
                 method: "post",
                 data: {
                     path: editorPath,
@@ -177,7 +177,7 @@ require SITE_HEADER;
             }
 
             $.ajax({
-                url: "api_text_format.php",
+                url: "api-text-format.php",
                 method: "post",
                 data: {
                     path: editorPath,

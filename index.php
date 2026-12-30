@@ -22,7 +22,7 @@ if (!isset($_GET['path'])) {
 check_path($curr_path);
 
 if (is_file($curr_path)) {
-    redirect(act_link('file_info', ['path' => $curr_path]));
+    redirect(act_link('file-info', ['path' => $curr_path]));
 }
 
 require SITE_HEADER;
@@ -106,7 +106,7 @@ if ($count <= 0) {
             echo '<td><span class="size">' . Fs::sizen($file->getSize()) . '</span></td>';
         }
 
-        echo '<td><a href="' . act_link('file_chmod', ['path' => $file->getPathname()]) . '" class="chmod">' . $perms . '</a></td>';
+        echo '<td><a href="' . act_link('file-chmod', ['path' => $file->getPathname()]) . '" class="chmod">' . $perms . '</a></td>';
         echo '<td class="chmod">' . Fs::get_owner_name_by_id($file->getOwner()) . '</td>';
         echo '</tr>';
     }
@@ -122,12 +122,12 @@ if ($count <= 0) {
     echo '<div class="list">';
 
     echo '<div id="file-select-opt" style="display: block">
-        <button formaction="' . act_link('multi_copy', ['path' => $curr_path]) . '" class="button"><img src="icon/copy.png"/> Sao chép</button>
-        <button formaction="' . act_link('multi_move', ['path' => $curr_path]) . '" class="button"><img src="icon/move.png"/> Di chuyển</button>
-        <button formaction="' . act_link('multi_zip', ['path' => $curr_path]) . '" class="button"><img src="icon/zip.png"/> Zip</button>
-        <button formaction="' . act_link('multi_delete', ['path' => $curr_path]) . '" class="button"><img src="icon/delete.png"/> Xoá</button>
-        <button formaction="' . act_link('multi_chmod', ['path' => $curr_path]) . '" class="button"><img src="icon/access.png"/> Chmod</button>
-        <button formaction="' . act_link('multi_rename', ['path' => $curr_path]) . '" class="button"><img src="icon/rename.png"/> Đổi tên</button>
+        <button formaction="' . act_link('multi-copy', ['path' => $curr_path]) . '" class="button"><img src="icon/copy.png"/> Sao chép</button>
+        <button formaction="' . act_link('multi-move', ['path' => $curr_path]) . '" class="button"><img src="icon/move.png"/> Di chuyển</button>
+        <button formaction="' . act_link('multi-zip', ['path' => $curr_path]) . '" class="button"><img src="icon/zip.png"/> Zip</button>
+        <button formaction="' . act_link('multi-delete', ['path' => $curr_path]) . '" class="button"><img src="icon/delete.png"/> Xoá</button>
+        <button formaction="' . act_link('multi-chmod', ['path' => $curr_path]) . '" class="button"><img src="icon/access.png"/> Chmod</button>
+        <button formaction="' . act_link('multi-rename', ['path' => $curr_path]) . '" class="button"><img src="icon/rename.png"/> Đổi tên</button>
     </div>';
 
     echo paging('index', 'page_list', ['path' => $curr_path], $page_list, $count, PAGE_SIZE);
@@ -155,13 +155,13 @@ if ($count <= 0) {
 <div class="title">Chức năng</div>
 
 <ul class="list">
-    <li><a href="<?= act_link('file_create', ['path' => $curr_path]) ?>"><img src="icon/create.png"/> Tạo mới</a></li>
-    <li><a href="<?= act_link('file_upload', ['path' => $curr_path]) ?>"><img src="icon/upload.png"/> Tải lên</a></li>
-    <li><a href="<?= act_link('file_import', ['path' => $curr_path]) ?>"><img src="icon/import.png"/> Nhập khẩu</a></li>
-    <li><a href="<?= act_link('file_find_in_folder', ['path' => $curr_path]) ?>"><img src="icon/search.png"/> Tìm trong thư mục</a></li>
-    <li><a href="<?= act_link('search_error_log', ['path' => $curr_path]) ?>"><img src="icon/mime/unknown.png"/> Tìm <span style="color: red; font-weight: bold">error_log</span></a></li>
+    <li><a href="<?= act_link('file-create', ['path' => $curr_path]) ?>"><img src="icon/create.png"/> Tạo mới</a></li>
+    <li><a href="<?= act_link('file-upload', ['path' => $curr_path]) ?>"><img src="icon/upload.png"/> Tải lên</a></li>
+    <li><a href="<?= act_link('file-import', ['path' => $curr_path]) ?>"><img src="icon/import.png"/> Nhập khẩu</a></li>
+    <li><a href="<?= act_link('file-find-in-folder', ['path' => $curr_path]) ?>"><img src="icon/search.png"/> Tìm trong thư mục</a></li>
+    <li><a href="<?= act_link('search-error-log', ['path' => $curr_path]) ?>"><img src="icon/mime/unknown.png"/> Tìm <span style="color: red; font-weight: bold">error_log</span></a></li>
     <li><a href="webdav.php/<?= ltrim($curr_path, '/') ?>"><img src="icon/rows.png"/> Webdav</a></li>
-    <li><a href="<?= act_link('file_info', ['path' => $curr_path]) ?>"><img src="icon/info.png"/> Thông tin</a></li>
+    <li><a href="<?= act_link('file-info', ['path' => $curr_path]) ?>"><img src="icon/info.png"/> Thông tin</a></li>
 </ul>
 
 <?php require SITE_FOOTER ?>

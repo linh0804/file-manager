@@ -11,7 +11,7 @@ This repository is a mostly flat PHP >= 8.1 application (file manager) served fr
 ## Coding Style & Naming Conventions
 
 - PHP style with 4-space indentation.
-- Keep procedural page scripts in root with snake_case file names (for example: file_edit_text.php, multi_delete.php).
+- Keep procedural page scripts in root with kebab-case file names (for example: file-edit-text.php, multi-delete.php).
 
 ## Testing
 

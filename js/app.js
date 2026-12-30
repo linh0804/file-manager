@@ -25,7 +25,7 @@ $(".list-file .btn-calc-size").on("click", function () {
     let e = $(this);
 
     $.ajax({
-        url: "api_calc.php",
+        url: "api-calc.php",
         method: "post",
         data: {
             path: e.data("path")

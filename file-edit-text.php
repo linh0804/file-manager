@@ -39,7 +39,7 @@ $can_syntax = $is_execute && $file_ext === 'php';
             Lưu lại
         </button>
 
-        <a href="<?= act_link('file_edit_code', [
+        <a href="<?= act_link('file-edit-code', [
             'path' => $curr_path
         ]) ?>">
             <button type="button" class="button">[Code]</button>
@@ -98,7 +98,7 @@ $can_syntax = $is_execute && $file_ext === 'php';
         messageElement.style.display = "none";
 
         $.ajax({
-            url: "api_text_save.php",
+            url: "api-text-save.php",
             method: "post",
             data: {
                 path: editorPath,
@@ -116,7 +116,7 @@ $can_syntax = $is_execute && $file_ext === 'php';
 
     function checkSyntax() {
         $.ajax({
-            url: "api_text_syntax.php",
+            url: "api-text-syntax.php",
             method: "post",
             data: {
                 path: editorPath,
@@ -137,7 +137,7 @@ $can_syntax = $is_execute && $file_ext === 'php';
         }
 
         $.ajax({
-            url: "api_text_format.php",
+            url: "api-text-format.php",
             method: "post",
             data: {
                 path: editorPath,

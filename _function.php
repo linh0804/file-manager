@@ -452,27 +452,37 @@ function app_get_update(): array
     ];
 }
 
-function app_reinstall(): bool
+function app_reinstall(array $update): bool|string
 {
     $file = create_tmp_file('reinstall');
 
     if ($file === false) {
-        return false;
+        return 'Không thể tạo file tạm.';
     }
 
     try {
         if (!file_import($file, REMOTE_FILE_URL)) {
-            return false;
+            return 'Không thể tải bản cập nhật.';
         }
 
         $zip = new Zip();
 
         if ($zip->open($file) !== true) {
-            return false;
+            return 'Không thể mở file ZIP.';
         }
 
         try {
-            return $zip->extractTo(__DIR__) === true;
+            $version = json_decode((string) $zip->getFromName('version.json'), true);
+
+            if (($version['version'] ?? null) !== $update['version'] || ($version['php'] ?? null) !== $update['php']) {
+                return 'File ZIP không khớp với thông tin cập nhật.';
+            }
+
+            if (!$zip->extractTo(__DIR__)) {
+                return 'Không thể giải nén bản cập nhật.';
+            }
+
+            return true;
         } finally {
             $zip->close();
         }
@@ -868,25 +878,25 @@ function file_display_actions($filename)
 
     if ($file->isFile()) {
         if (in_array($ext, COMMON_FILE_FORMAT['zip'])) {
-            echo '<li><img src="icon/unzip.png"/> <a href="' . act_link('file_zip_view', ['path' => $path]) . '">Xem</a></li>
-              <li><img src="icon/unzip.png"/> <a href="' . act_link('file_unzip', ['path' => $path]) . '">Giải nén</a></li>';
+            echo '<li><img src="icon/unzip.png"/> <a href="' . act_link('file-zip-view', ['path' => $path]) . '">Xem</a></li>
+              <li><img src="icon/unzip.png"/> <a href="' . act_link('file-unzip', ['path' => $path]) . '">Giải nén</a></li>';
         } elseif (file_is_text($name) || file_is_unknown($name)) {
-            echo '<li><img src="icon/edit.png"/> <a href="' . act_link('file_edit_text', ['path' => base64url_encode($path)]) . '">Sửa văn bản</a></li>
-              <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file_edit_code', ['path' => $path]) . '">Sửa code</a></li>
-               <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file_edit_text_line', ['path' => $path]) . '">Sửa theo dòng</a></li>
-              <li><img src="icon/columns.png"/> <a href="' . act_link('file_view_code', ['path' => $path]) . '">Xem code</a></li>';
+            echo '<li><img src="icon/edit.png"/> <a href="' . act_link('file-edit-text', ['path' => base64url_encode($path)]) . '">Sửa văn bản</a></li>
+              <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file-edit-code', ['path' => $path]) . '">Sửa code</a></li>
+               <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file-edit-text-line', ['path' => $path]) . '">Sửa theo dòng</a></li>
+              <li><img src="icon/columns.png"/> <a href="' . act_link('file-view-code', ['path' => $path]) . '">Xem code</a></li>';
         }
-        echo '<li><img src="icon/download.png"/> <a href="' . act_link('file_download', ['path' => $path]) . '">Tải về</a></li>';
+        echo '<li><img src="icon/download.png"/> <a href="' . act_link('file-download', ['path' => $path]) . '">Tải về</a></li>';
     } else {
-        echo '<li><img src="icon/zip.png"/> <a href="' . act_link('folder_zip', ['dir' => $dir, 'name' => $name]) . '">Nén zip</a></li>';
+        echo '<li><img src="icon/zip.png"/> <a href="' . act_link('folder-zip', ['dir' => $dir, 'name' => $name]) . '">Nén zip</a></li>';
     }
 
-    echo '<li><img src="icon/rename.png"/> <a href="' . act_link('file_rename', ['path' => $path]) . '">Đổi tên</a></li>';
-    echo '<li><img src="icon/copy.png"/> <a href="' . act_link('file_copy', ['path' => $path]) . '">Sao chép</a></li>';
-    echo '<li><img src="icon/move.png"/> <a href="' . act_link('file_move', ['path' => $path]) . '">Di chuyển</a></li>';
-    echo '<li><img src="icon/access.png"/> <a href="' . act_link('file_chmod', ['path' => $path]) . '">Chmod</a></li>';
-    echo '<li><img src="icon/delete.png"/> <a href="' . act_link('file_delete', ['path' => $path]) . '">Xóa</a></li>';
-    echo '<li><img src="icon/info.png"/> <a href="' . act_link('file_info', ['path' => $path]) . '">Thông tin</a></li>';  
+    echo '<li><img src="icon/rename.png"/> <a href="' . act_link('file-rename', ['path' => $path]) . '">Đổi tên</a></li>';
+    echo '<li><img src="icon/copy.png"/> <a href="' . act_link('file-copy', ['path' => $path]) . '">Sao chép</a></li>';
+    echo '<li><img src="icon/move.png"/> <a href="' . act_link('file-move', ['path' => $path]) . '">Di chuyển</a></li>';
+    echo '<li><img src="icon/access.png"/> <a href="' . act_link('file-chmod', ['path' => $path]) . '">Chmod</a></li>';
+    echo '<li><img src="icon/delete.png"/> <a href="' . act_link('file-delete', ['path' => $path]) . '">Xóa</a></li>';
+    echo '<li><img src="icon/info.png"/> <a href="' . act_link('file-info', ['path' => $path]) . '">Thông tin</a></li>';  
     echo '</ul>';
 
 }
@@ -915,14 +925,14 @@ function file_get_display_link($file)
         }
 
         if (strtolower($file->getFilename()) === 'error_log' || $is_edit) {
-            $file_link = act_link('file_edit_text', ['path' => base64url_encode($file->getPathname())]);
+            $file_link = act_link('file-edit-text', ['path' => base64url_encode($file->getPathname())]);
         } elseif (in_array(file_get_ext($name), COMMON_FILE_FORMAT['zip'])) {
-            $file_link = act_link('file_unzip', ['path' => $file->getPathname()]);
+            $file_link = act_link('file-unzip', ['path' => $file->getPathname()]);
         } else {
-            $file_link = act_link('file_rename', ['path' => $path]);
+            $file_link = act_link('file-rename', ['path' => $path]);
         }
     } else {
-        $file_link = act_link('file_rename', ['path' => $path]);
+        $file_link = act_link('file-rename', ['path' => $path]);
     }
 
     $file_icon = sprintf('<a href="%s">%s</a>', $file_link, $file_icon);
@@ -940,7 +950,7 @@ function file_get_display_link($file)
     return sprintf(
         '%s <a href="%s">%s</a>',
         $file_icon,
-        $file->isDir() ? act_link('index', ['path' => $file_dir, 'page_list' => null]) : act_link('file_info', ['path' => $path]),
+        $file->isDir() ? act_link('index', ['path' => $file_dir, 'page_list' => null]) : act_link('file-info', ['path' => $path]),
         $name_display
     );
 }

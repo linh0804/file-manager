@@ -14,11 +14,11 @@ if (IS_LOGIN) {
     // function
     $site_sidebar .= '<div class="title">Chức năng</div>
     <ul class="list">
-        <li><img src="icon/home.png"/> <a href="' . act_link('setting_home') . '">Sửa Trang chủ</a></li>
-        <li><img src="icon/search.png"/> <a href="' . act_link('folder_compare_tree') . '">So sánh thư mục</a></li>
+        <li><img src="icon/home.png"/> <a href="' . act_link('setting-home') . '">Sửa Trang chủ</a></li>
+        <li><img src="icon/search.png"/> <a href="' . act_link('folder-compare-tree') . '">So sánh thư mục</a></li>
         <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('command', ['path' => $curr_path]) . '">Chạy lệnh</a></li>
         <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('composer', ['path' => $curr_path]) . '">Chạy lệnh Composer</a></li>
-        <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('file_fix_perms', ['path' => $curr_path]) . '">Fix chown/chmod</a></li>
+        <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('file-fix-perms', ['path' => $curr_path]) . '">Fix chown/chmod</a></li>
         <li><img src="icon/mime/php.png"/> <a href="' . act_link('phpinfo') . '">phpinfo()</a></li>
     </ul>';
     
@@ -41,15 +41,33 @@ echo '<script>nightmare_scrolltop.init();</script>';
 echo '<div id="menu-overlay"></div>';
 echo '<div id="box-overlay"></div>';
 
-echo '</div>
+?>
+</div>
 
-<script>
-    if (!sessionStorage.getItem("fm_cron")) {
-        sessionStorage.setItem("fm_cron", "true");
-        
-        fetch("cron.php").catch(function() {});
-    }
-</script>
+<?php if (IS_LOGIN) { ?>
+    <script>
+        const appUpdate = document.getElementById('app-update');
+
+        setInterval(() => {
+            if (appUpdate.hasChildNodes()) {
+                return;
+            }
+
+            fetch('update.ajax.php')
+                .then(response => {
+                    if (response.ok && !response.redirected) {
+                        return response.text();
+                    }
+                })
+                .then(html => {
+                    if (html && !appUpdate.hasChildNodes()) {
+                        appUpdate.innerHTML = html;
+                    }
+                })
+                .catch(() => {});
+        }, 60000);
+    </script>
+<?php } ?>
 
 </body>
-</html>';
+</html>

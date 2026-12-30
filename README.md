@@ -2,7 +2,7 @@
 
 PHP File Manager
 
-## Nâng cấp từ 1.x lên 2.0.0
+## Nâng cấp lên 1.4.0
 
 Các trang PHP và API đã đổi dấu gạch dưới thành dấu gạch ngang, ví dụ `file_info.php` thành `file-info.php`. Giải nén đè sẽ để lại các file PHP cũ.
 

@@ -14,11 +14,11 @@ if (IS_LOGIN) {
     // function
     $site_sidebar .= '<div class="title">Chức năng</div>
     <ul class="list">
-        <li><img src="icon/home.png"/> <a href="' . act_link('setting_home') . '">Sửa Trang chủ</a></li>
-        <li><img src="icon/search.png"/> <a href="' . act_link('folder_compare_tree') . '">So sánh thư mục</a></li>
+        <li><img src="icon/home.png"/> <a href="' . act_link('setting-home') . '">Sửa Trang chủ</a></li>
+        <li><img src="icon/search.png"/> <a href="' . act_link('folder-compare-tree') . '">So sánh thư mục</a></li>
         <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('command', ['path' => $curr_path]) . '">Chạy lệnh</a></li>
         <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('composer', ['path' => $curr_path]) . '">Chạy lệnh Composer</a></li>
-        <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('file_fix_perms', ['path' => $curr_path]) . '">Fix chown/chmod</a></li>
+        <li><img src="icon/mime/unknown.png"/> <a href="' . act_link('file-fix-perms', ['path' => $curr_path]) . '">Fix chown/chmod</a></li>
         <li><img src="icon/mime/php.png"/> <a href="' . act_link('phpinfo') . '">phpinfo()</a></li>
     </ul>';
     

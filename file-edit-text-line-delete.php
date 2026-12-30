@@ -6,7 +6,7 @@ require __DIR__ . '/file.php';
 $dir = dirname($curr_path);
 $name = basename($curr_path);
 
-$site_title = 'Sửa dòng';
+$site_title = 'Xóa dòng';
 $page = array('current' => 0, 'paramater_0' => null, 'paramater_1' => null);
 $page['current'] = isset($_GET['page']) ? intval($_GET['page']) : 1;
 $page['current'] = $page['current'] <= 0 ? 1 : $page['current'];
@@ -21,7 +21,7 @@ if (!is_file(process_directory($curr_path))) {
     <ul class="list">
         <li><img src="icon/list.png"/> <a href="' . act_link('index') . '">Danh sách</a></li>
     </ul>';
-} else if (!file_is_text($name) && !file_is_unknown($name)) {
+} elseif (!file_is_text($name) && !file_is_unknown($name)) {
     echo '<div class="list"><span>Tập tin này không phải dạng văn bản</span></div>
     <div class="title">Chức năng</div>
     <ul class="list">
@@ -38,10 +38,11 @@ if (!is_file(process_directory($curr_path))) {
             $content = str_replace("\r\n", "\n", $content);
             $content = str_replace("\r", "\n", $content);
 
-            if (strpos($content, "\n") !== false)
+            if (strpos($content, "\n") !== false) {
                 $lines = explode("\n", $content);
-            else
+            } else {
                 $lines[] = $content;
+            }
         } else {
             $lines[] = $content;
         }
@@ -51,9 +52,9 @@ if (!is_file(process_directory($curr_path))) {
 
     $path = $curr_path;
     $line = isset($_GET['line']) ? intval($_GET['line']) : 0;
-    $lines = [];
     $content = null;
     $notice = null;
+    $lines = [];
     $count = 0;
 
     if ($page['current'] > 1) {
@@ -63,38 +64,33 @@ if (!is_file(process_directory($curr_path))) {
 
     process();
 
-    if (isset($_POST['continue']) || isset($_POST['save'])) {
+    if (isset($_POST['continue']) || isset($_POST['delete'])) {
         $data = null;
-        $con = $_POST['content'];
-
-        if ($con != null && !empty($con)) {
-            $con = str_replace("\r\n", "\n", $con);
-            $con = str_replace("\r", "\n", $con);
-        }
 
         if ($count > 1) {
             if ($line > 0) {
-                for ($i = 0; $i < $line; ++$i)
-                    $data .= $lines[$i] . "\n";
+                for ($i = 0; $i < $line; ++$i) {
+                    $data .= $lines[$i] . ($i < $line - 1 ? "\n" : null);
+                }
             }
-
-            $data .= $con;
 
             if ($line < $count - 1) {
-                for ($i = ($line + 1); $i < $count; ++$i)
-                    $data .= "\n" . $lines[$i];
+                for ($i = ($line + 1); $i < $count; ++$i) {
+                    $data .= ($i > 1 || $line > 0 ? "\n" : null) . $lines[$i];
+                }
             }
         } else {
-            $data = $con;
+            $data = null;
         }
 
         if (file_put_contents($path, $data)) {
-            $notice = '<div class="notice_succeed">Lưu lại thành công</div>';
+            $notice = '<div class="notice_succeed">Xóa thành công</div>';
 
-            if (isset($_POST['save']))
-                redirect(act_link('file_edit_text_line', ['path' => $curr_path, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '#line_number_' . $line);
+            if (isset($_POST['delete'])) {
+                redirect(act_link('file-edit-text-line', ['path' => $curr_path, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '#line_number_' . ($line > $count - 2 ? $count - 2 : $line));
+            }
         } else {
-            $notice = '<div class="notice_failure">Lưu lại thất bại</div>';
+            $notice = '<div class="notice_failure">Xóa thất bại</div>';
         }
 
         process();
@@ -111,11 +107,13 @@ if (!is_file(process_directory($curr_path))) {
         }
     }
 
-    if ($line < 0)
-        redirect(act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => 0, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    if ($line < 0) {
+        redirect(act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => 0, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    }
 
-    if ($line > $count - 1)
-        redirect(act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => $count - 1, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    if ($line > $count - 1) {
+        redirect(act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => $count - 1, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    }
 
     $page['current'] = $line + 1 > PAGE_SIZE ? ceil(($line + 1) / PAGE_SIZE) : 1;
 
@@ -124,13 +122,14 @@ if (!is_file(process_directory($curr_path))) {
         $page['paramater_1'] = '&page=' . $page['current'];
     }
 
-    if ($isGO)
-        redirect(act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    if ($isGO) {
+        redirect(act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]));
+    }
 
     $url = array('action' => null, 'prev' => null, 'next' => null);
-    $url['action'] = act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '#line_label';
-    $url['prev'] = $line > 0 ? '<a href="' . act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => $line - 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil($line / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_left.png"/></a>' : '<img src="icon/arrow_left.png"/>';
-    $url['next'] = $line < $count - 1 ? '<a href="' . act_link('file_edit_text_line_number', ['path' => $curr_path, 'line' => $line + 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil(($line + 2) / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_right.png"/></a>' : '<img src="icon/arrow_right.png"/>';
+    $url['action'] = act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '#line_label';
+    $url['prev'] = $line > 0 ? '<a href="' . act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => $line - 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil($line / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_left.png"/></a>' : '<img src="icon/arrow_left.png"/>';
+    $url['next'] = $line < $count - 1 ? '<a href="' . act_link('file-edit-text-line-delete', ['path' => $curr_path, 'line' => $line + 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil(($line + 2) / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_right.png"/></a>' : '<img src="icon/arrow_right.png"/>';
 
     echo $notice;
     echo '<div class="list">
@@ -138,17 +137,17 @@ if (!is_file(process_directory($curr_path))) {
         <div class="ellipsis break-word">
             <span class="bull">&bull; </span>Tập tin: <strong class="file_name_edit">' . $name . '</strong>
         </div><hr/>
-        <form action="' . $url['action'] . '" method="post">
-            <span class="bull" id="line_label">&bull; </span>Dòng [<strong class="line_number_form">' . $line . '</strong>/<strong class="line_number_form">' . ($count - 1) . '</strong>]:<br/>
-            <div class="parent_box_edit">
-                <textarea class="box_edit_normal" name="content" rows="10">' . htmlspecialchars($lines[$line]) . '</textarea>
-            </div>
-            <div style="margin-left: -4px">
+        <span class="bull" id="line_label">&bull; </span>Dòng [<strong class="line_number_form">' . $line . '</strong>/<strong class="line_number_form">' . ($count - 1) . '</strong>]:
+        <div class="box_text break-word">
+            <span>' . htmlspecialchars($lines[$line]) . '</span>
+        </div>
+        <div style="margin-left: -4px">
+            <form action="' . $url['action'] . '" method="post">
                 <input type="submit" name="continue" value="Tiếp tục"/>
-                <input type="submit" name="save" value="Lưu"/>
-                <a href="' . act_link('file_edit_text_line_delete', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '" id="href_line_edit">Xóa</a>
-            </div>
-        </form><hr/>
+                <input type="submit" name="delete" value="Xóa"/>
+                <a href="' . act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '" id="href_line_edit">Sửa</a>
+            </form>
+        </div><hr/>
         <form action="' . $url['action'] . '" method="post">
             <table id="action_page">
                 <tr>
@@ -166,12 +165,10 @@ if (!is_file(process_directory($curr_path))) {
     </div>
     <div class="tips">
         <img src="icon/tips.png"/>
-        <span>Ấn tiếp tục để lưu lại ở lại trang và ấn lưu để lưu lại và quay về danh sách dòng</span>
+        <span>Ấn tiếp tục để xóa và ở lại trang, ấn xóa để xóa và quay về danh sách dòng</span>
     </div>';
 
     file_display_actions($curr_path);
 }
 
 require SITE_FOOTER;
-
-?>

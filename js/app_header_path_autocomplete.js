@@ -55,7 +55,7 @@
         } catch (error) {}
 
         my_request = $.ajax({
-            url: "api_autocomplete_path.php",
+            url: "api-autocomplete-path.php",
             method: "post",
             data: {
                 path: $input.val().trim()
@@ -84,7 +84,7 @@
 
                         // for file
                         if (!String(ui.item.value).endsWith("/")) {
-                            window.location.href = "file_info.php?path=" + encodeURIComponent(value);
+                            window.location.href = "file-info.php?path=" + encodeURIComponent(value);
                             return;
                         }
 

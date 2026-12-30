@@ -20,17 +20,28 @@ require SITE_HEADER;
 
 <?php if (!$update) { ?>
     <div class="list">Không có thông tin cập nhật mới.</div>
-<?php } elseif ($update['major']) { ?>
-    <div class="notice_failure">Đây là bản cập nhật lớn, vui lòng cập nhật thủ công.</div>
 <?php } elseif (!$update['compatible']) { ?>
     <div class="notice_failure">Phiên bản PHP hiện tại không đáp ứng yêu cầu.</div>
+<?php } elseif (!is_writable(dirname(__DIR__))) { ?>
+    <div class="notice_failure">Không có quyền ghi vào thư mục cha. Vui lòng cập nhật thủ công.</div>
 <?php } else { ?>
+    <div class="notice_failure">
+        <strong>CẢNH BÁO</strong><br>
+        Quá trình cập nhật sẽ xóa toàn bộ cây thư mục cài đặt hiện tại và thay thế bằng phiên bản mới.<br>
+        Mọi file và thư mục tự thêm sẽ bị xóa. Vui lòng sao lưu dữ liệu quan trọng trước khi cập nhật.
+    </div>
     <div class="list">
-        <button type="button" id="update-button">Cập nhật</button>
+        <button type="button" id="update-button"<?= $update['major'] ? ' style="color: red"' : '' ?>>
+            <?= $update['major'] ? 'CẬP NHẬT' : 'Cập nhật' ?>
+        </button>
         <div id="update-error" style="color: red"></div>
     </div>
     <script>
         $('#update-button').on('click', function() {
+            if (!confirm('Bạn có chắc chắn muốn cập nhật?\n\nToàn bộ cây thư mục cài đặt hiện tại sẽ bị xóa và thay thế bằng phiên bản mới.')) {
+                return;
+            }
+
             const button = $(this);
             const error = $('#update-error');
 

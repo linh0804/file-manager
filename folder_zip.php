@@ -1,7 +1,7 @@
 <?php
 
-use Nightmare\Fs;
-use Nightmare\Zip;
+use LinhLung\Fs;
+use LinhLung\Zip;
 
 define('ACCESS', true);
 require __DIR__ . '/_init.php';

@@ -1,6 +1,6 @@
 <?php
 
-use Nightmare\Fs;
+use LinhLung\Fs;
 
 define('ACCESS', true);
 require __DIR__ . '/_init.php';

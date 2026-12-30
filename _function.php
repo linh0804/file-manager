@@ -452,27 +452,37 @@ function app_get_update(): array
     ];
 }
 
-function app_reinstall(): bool
+function app_reinstall(array $update): bool|string
 {
     $file = create_tmp_file('reinstall');
 
     if ($file === false) {
-        return false;
+        return 'Không thể tạo file tạm.';
     }
 
     try {
         if (!file_import($file, REMOTE_FILE_URL)) {
-            return false;
+            return 'Không thể tải bản cập nhật.';
         }
 
         $zip = new Zip();
 
         if ($zip->open($file) !== true) {
-            return false;
+            return 'Không thể mở file ZIP.';
         }
 
         try {
-            return $zip->extractTo(__DIR__) === true;
+            $version = json_decode((string) $zip->getFromName('version.json'), true);
+
+            if (($version['version'] ?? null) !== $update['version'] || ($version['php'] ?? null) !== $update['php']) {
+                return 'File ZIP không khớp với thông tin cập nhật.';
+            }
+
+            if (!$zip->extractTo(__DIR__)) {
+                return 'Không thể giải nén bản cập nhật.';
+            }
+
+            return true;
         } finally {
             $zip->close();
         }

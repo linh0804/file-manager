@@ -41,15 +41,33 @@ echo '<script>nightmare_scrolltop.init();</script>';
 echo '<div id="menu-overlay"></div>';
 echo '<div id="box-overlay"></div>';
 
-echo '</div>
+?>
+</div>
 
-<script>
-    if (!sessionStorage.getItem("fm_cron")) {
-        sessionStorage.setItem("fm_cron", "true");
-        
-        fetch("cron.php").catch(function() {});
-    }
-</script>
+<?php if (IS_LOGIN) { ?>
+    <script>
+        const appUpdate = document.getElementById('app-update');
+
+        setInterval(() => {
+            if (appUpdate.hasChildNodes()) {
+                return;
+            }
+
+            fetch('update.ajax.php')
+                .then(response => {
+                    if (response.ok && !response.redirected) {
+                        return response.text();
+                    }
+                })
+                .then(html => {
+                    if (html && !appUpdate.hasChildNodes()) {
+                        appUpdate.innerHTML = html;
+                    }
+                })
+                .catch(() => {});
+        }, 60000);
+    </script>
+<?php } ?>
 
 </body>
-</html>';
+</html>

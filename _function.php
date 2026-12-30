@@ -454,6 +454,17 @@ function app_get_update(): array
 
 function app_reinstall(array $update): bool|string
 {
+    $dir = __DIR__;
+
+    do {
+        $id = bin2hex(random_bytes(8));
+        $dir_new = $dir . '_new_' . $id;
+        $dir_old = $dir . '_old_' . $id;
+    } while (file_exists($dir_new) || file_exists($dir_old));
+
+    // Nạp hàm xóa trước khi đổi tên thư mục chứa autoloader.
+    $remove = Fs::remove(...);
+    $cleanup_new = false;
     $file = create_tmp_file('reinstall');
 
     if ($file === false) {
@@ -478,17 +489,56 @@ function app_reinstall(array $update): bool|string
                 return 'File ZIP không khớp với thông tin cập nhật.';
             }
 
-            if (!$zip->extractTo(__DIR__)) {
-                return 'Không thể giải nén bản cập nhật.';
+            $config_name = basename(APP_CONFIG_FILE);
+            if ($zip->locateName($config_name, Zip::FL_NODIR) !== false) {
+                return 'File ZIP chứa file cấu hình.';
             }
 
-            return true;
+            if (!mkdir($dir_new, 0755)) {
+                return 'Không thể tạo thư mục cập nhật.';
+            }
+
+            $cleanup_new = true;
+
+            if (!copy(APP_CONFIG_FILE, $dir_new . '/' . $config_name)) {
+                return 'Không thể sao chép file cấu hình.';
+            }
+
+            if (!$zip->extractTo($dir_new)) {
+                return 'Không thể giải nén bản cập nhật.';
+            }
         } finally {
             $zip->close();
         }
+
+        if (!rename($dir, $dir_old)) {
+            return 'Không thể đổi tên thư mục hiện tại.';
+        }
+
+        if (!rename($dir_new, $dir)) {
+            if (!rename($dir_old, $dir)) {
+                return 'Không thể khôi phục phiên bản cũ. Vui lòng khôi phục thủ công từ thư mục ' . $dir_old;
+            }
+
+            return 'Cập nhật thất bại, đã khôi phục phiên bản cũ.';
+        }
+
+        $cleanup_new = false;
+        try {
+            $removed = $remove($dir_old);
+        } catch (Throwable) {
+            $removed = false;
+        }
+
+        if (!$removed) {
+            return 'Đã cập nhật thành công nhưng không thể xóa thư mục cũ ' . $dir_old;
+        }
+
+        return true;
     } finally {
-        if (file_exists($file)) {
-            @unlink($file);
+        @unlink($file);
+        if ($cleanup_new) {
+            $remove($dir_new);
         }
     }
 }

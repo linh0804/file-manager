@@ -14,10 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = 'Yêu cầu cập nhật không hợp lệ.';
     } elseif (!$update) {
         $result = 'Không có bản cập nhật.';
-    } elseif ($update['major']) {
-        $result = 'Đây là bản cập nhật lớn, vui lòng cập nhật thủ công.';
     } elseif (!$update['compatible']) {
         $result = 'Phiên bản PHP hiện tại không đáp ứng yêu cầu.';
+    } elseif (!is_writable(dirname(__DIR__))) {
+        $result = 'Không có quyền ghi vào thư mục cha. Vui lòng cập nhật thủ công.';
     } else {
         $result = app_reinstall($update);
     }

@@ -114,7 +114,7 @@ require SITE_HEADER;
 <div id="code_check_message" class="list"></div>
 
 <script>window.EditContext = false</script>
-<script src="<?= asset('js/edit_code.bundle.js') ?>"></script>
+<script src="<?= asset('js/edit-code.bundle.js') ?>"></script>
 <script>
     (function () {
         var form = document.getElementById("code_form");

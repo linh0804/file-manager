@@ -30,14 +30,13 @@ if (IS_LOGIN) {
     <link rel="icon" type="image/x-icon" href="icon/icon.ico" />
     <link rel="shortcut icon" type="image/x-icon" href="icon/icon.ico" />
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="<?= asset('js/jquery/jquery.min.js') ?>"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/themes/base/base.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/themes/base/theme.min.css" rel="stylesheet">
+    <script src="<?= asset('js/jquery-ui/jquery-ui.min.js') ?>"></script>
+    <link href="<?= asset('js/jquery-ui/jquery-ui.min.css') ?>" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
+    <link rel="stylesheet" href="<?= asset('js/nprogress/nprogress.min.css') ?>" />
+    <script src="<?= asset('js/nprogress/nprogress.min.js') ?>"></script>
 
     <link rel="stylesheet" type="text/css" href="<?= asset('style.css') ?>" media="all,handheld" />
     <link rel="stylesheet" type="text/css" href="<?= asset('js/nightmare-scrolltop.css') ?>" media="all,handheld" />
@@ -88,7 +87,7 @@ if (IS_LOGIN) {
 <div id="app-body">
 
 <?php if (IS_LOGIN) { ?>
-    <link rel="stylesheet" type="text/css" href="<?= asset('js/app_header_path_autocomplete.css') ?>" />
-    <script src="<?= asset('js/app_header_path_autocomplete.js') ?>" defer></script>
+    <link rel="stylesheet" type="text/css" href="<?= asset('js/app-header-path-autocomplete.css') ?>" />
+    <script src="<?= asset('js/app-header-path-autocomplete.js') ?>" defer></script>
     <div id="app-update"></div>
 <?php } ?>

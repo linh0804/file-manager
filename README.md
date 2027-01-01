@@ -2,14 +2,9 @@
 
 PHP File Manager
 
-## Nâng cấp lên 1.4.0
+## Yêu cầu
 
-Các trang PHP và API đã đổi dấu gạch dưới thành dấu gạch ngang, ví dụ `file_info.php` thành `file-info.php`. Giải nén đè sẽ để lại các file PHP cũ.
-
-1. Sao lưu thư mục cài đặt, bao gồm file ẩn `.env.php` nếu có.
-2. Giải nén `release.zip` vào thư mục trống và chép lại `.env.php` trước khi đưa bản mới lên web.
-3. Thay thư mục cài đặt cũ bằng thư mục mới. Giữ bản sao lưu ngoài thư mục web.
-4. Cập nhật các liên kết đã lưu và URL gọi API.
+- PHP >= 8.1
 
 ## Cài đặt nhanh
 

@@ -932,8 +932,8 @@ function file_display_actions($filename)
               <li><img src="icon/unzip.png"/> <a href="' . act_link('file-unzip', ['path' => $path]) . '">Giải nén</a></li>';
         } elseif (file_is_text($name) || file_is_unknown($name)) {
             echo '<li><img src="icon/edit.png"/> <a href="' . act_link('file-edit-text', ['path' => base64url_encode($path)]) . '">Sửa văn bản</a></li>
-              <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file-edit-code', ['path' => $path]) . '">Sửa code</a></li>
-               <li><img src="icon/edit_text_line.png"/> <a href="' . act_link('file-edit-text-line', ['path' => $path]) . '">Sửa theo dòng</a></li>
+              <li><img src="icon/edit-text-line.png"/> <a href="' . act_link('file-edit-code', ['path' => $path]) . '">Sửa code</a></li>
+               <li><img src="icon/edit-text-line.png"/> <a href="' . act_link('file-edit-text-line', ['path' => $path]) . '">Sửa theo dòng</a></li>
               <li><img src="icon/columns.png"/> <a href="' . act_link('file-view-code', ['path' => $path]) . '">Xem code</a></li>';
         }
         echo '<li><img src="icon/download.png"/> <a href="' . act_link('file-download', ['path' => $path]) . '">Tải về</a></li>';

@@ -87,7 +87,7 @@ if (IS_LOGIN) {
 <div id="app-body">
 
 <?php if (IS_LOGIN) { ?>
-    <link rel="stylesheet" type="text/css" href="<?= asset('js/app_header_path_autocomplete.css') ?>" />
-    <script src="<?= asset('js/app_header_path_autocomplete.js') ?>" defer></script>
+    <link rel="stylesheet" type="text/css" href="<?= asset('js/app-header-path-autocomplete.css') ?>" />
+    <script src="<?= asset('js/app-header-path-autocomplete.js') ?>" defer></script>
     <div id="app-update"></div>
 <?php } ?>

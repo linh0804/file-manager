@@ -129,8 +129,8 @@ if (!is_file(process_directory($curr_path))) {
 
     $url = array('action' => null, 'prev' => null, 'next' => null);
     $url['action'] = act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line, 'page' => $page['current'] > 1 ? $page['current'] : null]) . '#line_label';
-    $url['prev'] = $line > 0 ? '<a href="' . act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line - 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil($line / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_left.png"/></a>' : '<img src="icon/arrow_left.png"/>';
-    $url['next'] = $line < $count - 1 ? '<a href="' . act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line + 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil(($line + 2) / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow_right.png"/></a>' : '<img src="icon/arrow_right.png"/>';
+    $url['prev'] = $line > 0 ? '<a href="' . act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line - 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil($line / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow-left.png"/></a>' : '<img src="icon/arrow-left.png"/>';
+    $url['next'] = $line < $count - 1 ? '<a href="' . act_link('file-edit-text-line-number', ['path' => $curr_path, 'line' => $line + 1, 'page' => PAGE_SIZE > 0 && $line <= PAGE_SIZE ? null : ceil(($line + 2) / PAGE_SIZE)]) . '#line_label"><img src="icon/arrow-right.png"/></a>' : '<img src="icon/arrow-right.png"/>';
 
     echo $notice;
     echo '<div class="list">
